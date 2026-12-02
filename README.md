@@ -1,2 +1,2 @@
-# -le-systeme
+# le-systeme
 Personal RPG progression system
