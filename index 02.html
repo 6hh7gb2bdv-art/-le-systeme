@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LE SYSTÈME">
+<title>LE SYSTÈME</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#070a12;--surface:#0b1220;--surface2:#101c2c;--surface3:#14243a;
+ --line:#1d3854;--line2:#285477;--blue:#43baff;--cyan:#8ceaff;
+ --text:#e6f0fb;--muted:#8398af;--green:#57dfb0;--gold:#f2c66d;
+ --red:#ff596f;--purple:#ad8cff;--shadow:0 16px 48px #0007;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 50% -18%,#12304b 0%,#090f1b 36%,var(--bg) 72%);padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.app{width:min(100%,850px);margin:auto;padding:20px 16px 36px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin:5px 0 22px}
+.logo{font:700 19px Rajdhani,sans-serif;letter-spacing:.24em;color:var(--cyan)}
+.online{font:600 10px Rajdhani,sans-serif;letter-spacing:.15em;color:var(--green);border:1px solid #286353;background:#0b201f;padding:7px 10px;border-radius:3px}
+.eyebrow,.micro{font:600 10px Rajdhani,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}
+.window{position:relative;background:linear-gradient(145deg,#10243aee,#0a1220f5);border:1px solid var(--line2);border-radius:8px;box-shadow:var(--shadow);overflow:hidden}
+.window:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#80dcff99,transparent)}
+.hero{padding:21px 20px 19px}
+.hero-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+h1,h2,h3,p{margin-top:0}
+h1{font:700 clamp(38px,11vw,57px)/.95 Rajdhani,sans-serif;letter-spacing:.005em;margin:10px 0 6px}
+.subtitle{font:600 13px Rajdhani,sans-serif;letter-spacing:.17em;color:#a6c8e3}
+.rank{font:700 12px Rajdhani,sans-serif;letter-spacing:.15em;color:var(--cyan);border:1px solid #39749a;padding:8px 11px;border-radius:3px;white-space:nowrap}
+.xp-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:24px 0 8px;color:#b5cce0;font:600 12px Rajdhani,sans-serif;letter-spacing:.1em}
+.xp-head strong{font:700 16px Rajdhani,sans-serif;color:var(--cyan);letter-spacing:.02em}
+.track{height:8px;background:#1a2b40;border-radius:2px;overflow:hidden}
+.track>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#168ee0,var(--cyan));box-shadow:0 0 15px #43baff88;transition:width .25s}
+.xp-sub{display:flex;justify-content:space-between;margin-top:7px;font-size:10px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.metric{background:linear-gradient(150deg,#0d1929,#09111d);border:1px solid var(--line);border-radius:6px;padding:12px 11px;min-height:83px}
+.metric label{display:block;font:600 10px Rajdhani,sans-serif;letter-spacing:.13em;color:var(--muted);line-height:1.35}
+.metric strong{display:block;font:700 26px Rajdhani,sans-serif;margin-top:5px}
+.metric strong.negative{color:var(--red)}
+.metric small{font-size:9px;color:var(--muted)}
+.section{margin-top:25px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+h2{font:700 17px Rajdhani,sans-serif;letter-spacing:.16em;margin:0;color:#d9edff}
+.section-action{border:0;background:none;color:var(--cyan);font:600 11px Rajdhani,sans-serif;letter-spacing:.1em;padding:6px}
+.panel{background:linear-gradient(150deg,#0d1726,#0a111d);border:1px solid var(--line);border-radius:7px;padding:15px}
+.panel-title{font:700 12px Rajdhani,sans-serif;letter-spacing:.15em;color:#b8d7ef;margin-bottom:13px}
+.quest-list{display:grid;gap:9px}
+.quest{display:grid;grid-template-columns:4px 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;background:#0c1726;border:1px solid #1b334d;border-radius:5px}
+.quest:before{content:"";height:100%;min-height:38px;background:var(--blue);border-radius:2px}
+.quest.done:before{background:var(--green)}
+.quest.overdue:before{background:var(--red)}
+.qcheck{width:28px;height:28px;border:1px solid #376587;background:#0b1b2b;color:var(--green);border-radius:4px;font-weight:700}
+.qname{font-size:12px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.qmeta{font:600 10px Rajdhani,sans-serif;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.qreward{text-align:right;font:700 13px Rajdhani,sans-serif;color:var(--cyan);white-space:nowrap}
+.qreward.penalty{color:var(--red)}
+.qtag{display:inline-block;margin-left:5px;padding:2px 5px;border:1px solid #29445f;border-radius:2px;color:#a6c4df;font:600 9px Rajdhani,sans-serif}
+.add-button,.primary,.secondary,.danger-button{border-radius:4px;padding:12px 14px;font:700 12px Rajdhani,sans-serif;letter-spacing:.12em}
+.add-button{width:100%;margin-top:10px;background:#0b1a2a;border:1px dashed #397096;color:#a8ddfa}
+.primary{background:linear-gradient(100deg,#116ca8,#168dc4);border:1px solid #49b9ef;color:white}
+.secondary{background:#101d2c;border:1px solid #29425d;color:#b6cce0}
+.danger-button{background:#26121b;border:1px solid #7d3546;color:#ff9baa}
+.form{display:none;gap:9px;margin-top:10px;padding:14px;background:#0c1726;border:1px solid var(--line);border-radius:6px}
+.form.open{display:grid}
+.form label{font:600 10px Rajdhani,sans-serif;letter-spacing:.1em;color:#a9c2d8;display:grid;gap:5px}
+.form input,.form select,.form textarea,.field{width:100%;min-width:0;background:#070e18;color:var(--text);border:1px solid #29415b;border-radius:4px;padding:11px;font-size:12px}
+.form input[type="checkbox"]{width:18px;height:18px;accent-color:var(--blue)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.checkline{display:flex!important;align-items:center;gap:9px}
+.form-actions{display:flex;gap:8px}.form-actions>*{flex:1}
+.skills{display:grid;gap:12px}
+.skill-row{display:grid;grid-template-columns:100px minmax(0,1fr) 32px;align-items:center;gap:9px}
+.skill-name{font:600 11px Rajdhani,sans-serif;letter-spacing:.08em;color:#c5d9ec}
+.skill-val{text-align:right;font:700 13px Rajdhani,sans-serif;color:#bce5ff}
+.skill-row .track{height:5px}
+.skill-row .track>span{background:linear-gradient(90deg,#237fc0,#8ceaff)}
+.notice{padding:11px 12px;border:1px solid #6f3344;background:#21121b;border-radius:5px;color:#ffb1bd;font-size:11px;line-height:1.5;margin-bottom:10px}
+.notice.info{border-color:#285477;background:#0d1d2c;color:#b9e5ff}
+.pct{font:700 28px Rajdhani,sans-serif;color:var(--cyan)}
+.progress-line{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#a9c0d5;margin-bottom:8px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart-label{font:10px Inter,sans-serif;fill:#8096ad}
+.chart-value{font:10px Rajdhani,sans-serif;fill:#c4e7fb}
+.chart-grid{stroke:#20364e;stroke-width:1;stroke-dasharray:3 4}
+.bar-blue{fill:#35a9e7}.bar-red{fill:#ff596f}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.statbox{background:#0b1523;border:1px solid var(--line);border-radius:5px;padding:13px}
+.statbox .number{font:700 25px Rajdhani,sans-serif;color:#e3f3ff}
+.statbox .label{font:600 10px Rajdhani,sans-serif;color:var(--muted);letter-spacing:.1em;margin-top:3px}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#080e18ed;border-top:1px solid #1b3550;backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.nav-btn{border:0;background:transparent;color:#738aa3;padding:6px 2px 4px;display:grid;justify-items:center;gap:3px;font:600 9px Rajdhani,sans-serif;letter-spacing:.06em}
+.nav-btn .glyph{font-size:17px;line-height:1.1}.nav-btn.active{color:var(--cyan)}.nav-btn.active .glyph{filter:drop-shadow(0 0 5px #43baff)}
+.view{display:none}.view.active{display:block}
+.journal-entry{border-bottom:1px solid #1b3047;padding:10px 0;font-size:12px;line-height:1.5}.journal-entry:last-child{border-bottom:0}
+.toast{position:fixed;z-index:30;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#102a40;border:1px solid #3a91c2;color:#e2f7ff;padding:11px 15px;border-radius:5px;font:600 11px Rajdhani,sans-serif;letter-spacing:.08em;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.muted{color:var(--muted)}.red{color:var(--red)}.green{color:var(--green)}.gold{color:var(--gold)}
+.hidden{display:none!important}
+@media(min-width:650px){.app{padding-top:30px}.dashboard-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.dashboard-grid>.section{margin-top:0}.hero{padding:25px}.stats-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:370px){.app{padding-left:12px;padding-right:12px}.metric{padding:10px 8px}.metric label{font-size:9px}.skill-row{grid-template-columns:88px 1fr 27px}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="topbar"><div class="logo">◈ LE SYSTÈME</div><div class="online">● SESSION ACTIVE</div></header>
+
+<section class="view active" id="view-dashboard">
+  <section class="window hero">
+    <div class="hero-head"><div><div class="eyebrow">Fenêtre de statut · Joueur</div><h1 id="level">NIVEAU 01</h1><div class="subtitle" id="player-title">INITIÉ · RANG E</div></div><div class="rank" id="rank">RANG E</div></div>
+    <div class="xp-head"><span>EXPÉRIENCE NETTE</span><strong id="xp-value">0 XP</strong></div>
+    <div class="track"><span id="xp-fill"></span></div>
+    <div class="xp-sub"><span id="xp-to-next">0 / 100 XP vers le niveau suivant</span><span id="xp-negative" class="red"></span></div>
+  </section>
+  <section class="metrics">
+    <div class="metric"><label>QUÊTES VALIDÉES</label><strong id="metric-done">0</strong><small>au total</small></div>
+    <div class="metric"><label>XP NETTE</label><strong id="metric-xp">0</strong><small>gains − pénalités</small></div>
+    <div class="metric"><label>RÉGULARITÉ</label><strong id="metric-streak">0 j</strong><small>série actuelle</small></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>QUÊTES DU JOUR</h2><button class="section-action" data-goto="quests">TOUT VOIR ↗</button></div>
+    <div class="progress-line"><span>OBJECTIF QUOTIDIEN</span><strong id="today-pct" class="pct">0%</strong></div>
+    <div class="track"><span id="today-fill"></span></div>
+    <div class="xp-sub"><span id="today-xp">0 / 0 XP planifiés</span><span id="today-count">0 / 0 missions</span></div>
+    <div id="penalty-notice" class="notice hidden"></div>
+    <div class="quest-list" id="today-quests" style="margin-top:12px"></div>
+    <button class="add-button" data-goto="quests">＋ OUVRIR LE JOURNAL DES QUÊTES</button>
+  </section>
+  <div class="dashboard-grid">
+    <section class="section"><div class="section-head"><h2>ATTRIBUTS</h2><button class="section-action" data-goto="stats">DÉTAIL ↗</button></div><div class="panel"><div class="skills" id="skill-preview"></div></div></section>
+    <section class="section"><div class="section-head"><h2>ACTIVITÉ RÉCENTE</h2><button class="section-action" data-goto="stats">ANALYSE ↗</button></div><div class="panel"><div class="panel-title">XP NETTE · 7 DERNIERS JOURS</div><div id="mini-chart"></div></div></section>
+  </div>
+</section>
+
+<section class="view" id="view-quests">
+  <div class="section-head"><h2>JOURNAL DES QUÊTES</h2><span class="micro" id="quest-total">0 MISSION</span></div>
+  <div class="notice info">Une pénalité ne concerne que les missions que tu as explicitement déclarées obligatoires. Les jours de repos et les missions reportées avant leur échéance sont exclus.</div>
+  <div id="overdue-list" class="quest-list"></div>
+  <div class="section-head section" style="margin-top:20px"><h2>MISSIONS PLANIFIÉES</h2><span class="micro" id="pending-count">0 EN ATTENTE</span></div>
+  <div class="quest-list" id="all-quests"></div>
+  <button class="add-button" id="show-form">＋ CRÉER UNE QUÊTE</button>
+  <form class="form" id="quest-form">
+    <label>NOM DE LA MISSION<input id="q-name" maxlength="80" placeholder="Ex. Produire 16 mesures pour le morceau" required></label>
+    <div class="form-grid">
+      <label>DOMAINE<select id="q-domain"><option>Création musicale</option><option>Activité physique</option><option>Lecture & apprentissage</option><option>Création artistique</option><option>Projets & entrepreneuriat</option><option>Organisation personnelle</option><option>Relations & contribution</option><option>Autre</option></select></label>
+      <label>COMPÉTENCE<select id="q-skill"><option>Créativité</option><option>Force</option><option>Intelligence</option><option>Discipline</option><option>Concentration</option><option>Sagesse</option></select></label>
+    </div>
+    <div class="form-grid">
+      <label>DIFFICULTÉ / RÉCOMPENSE<select id="q-xp"><option value="5">Micro · +5 XP</option><option value="10" selected>Facile · +10 XP</option><option value="20">Normale · +20 XP</option><option value="35">Difficile · +35 XP</option><option value="50">Épique · +50 XP</option></select></label>
+      <label>ÉCHÉANCE<input id="q-date" type="date" required></label>
+    </div>
+    <label class="checkline"><input id="q-mandatory" type="checkbox"> MISSION OBLIGATOIRE — pénalité si non réalisée</label>
+    <label>PÉNALITÉ EN CAS D'ÉCHEC<select id="q-penalty"><option value="0">Aucune pénalité</option><option value="5">−5 XP</option><option value="10" selected>−10 XP</option><option value="15">−15 XP</option><option value="20">−20 XP</option><option value="25">−25 XP</option></select></label>
+    <div class="micro muted">La pénalité est appliquée une seule fois après l'échéance, jamais avant. Tu peux reporter ou excuser la mission avant cette date.</div>
+    <div class="form-actions"><button class="primary" type="submit">ENREGISTRER LA QUÊTE</button><button class="secondary" type="button" id="cancel-form">ANNULER</button></div>
+  </form>
+  <section class="section"><div class="section-head"><h2>HISTORIQUE RÉCENT</h2></div><div class="quest-list" id="history-list"></div></section>
+</section>
+
+<section class="view" id="view-stats">
+  <div class="section-head"><h2>ANALYSE DE PROGRESSION</h2><span class="micro">TABLEAU DE BORD</span></div>
+  <div class="stats-grid">
+    <div class="statbox"><div class="number" id="stat-week-pct">0%</div><div class="label">RÉALISATION · 7 JOURS</div></div>
+    <div class="statbox"><div class="number" id="stat-week-xp">0</div><div class="label">XP NETTE · 7 JOURS</div></div>
+    <div class="statbox"><div class="number" id="stat-total-done">0</div><div class="label">MISSIONS VALIDÉES</div></div>
+    <div class="statbox"><div class="number" id="stat-penalties">0</div><div class="label">PÉNALITÉS CUMULÉES</div></div>
+  </div>
+  <section class="section panel"><div class="panel-title">RÉALISATION QUOTIDIENNE · 7 JOURS</div><div id="completion-chart"></div><div class="xp-sub"><span>Pourcentage des XP planifiés réalisés à la date prévue</span></div></section>
+  <section class="section panel"><div class="panel-title">ÉVOLUTION XP · 30 JOURS</div><div id="xp-chart"></div><div class="xp-sub"><span>Solde net journalier : récompenses moins pénalités</span></div></section>
+  <section class="section panel"><div class="panel-title">RÉPARTITION DES COMPÉTENCES</div><div id="skill-chart"></div></section>
+</section>
+
+<section class="view" id="view-journal">
+  <div class="section-head"><h2>JOURNAL PERSONNEL</h2><span class="micro">NOTES & BILANS</span></div>
+  <form class="form open" id="journal-form">
+    <label>NOTE DU JOUR<textarea id="journal-text" rows="4" maxlength="2000" placeholder="Ce que tu as appris, créé, observé ou ce que tu souhaites ajuster…"></textarea></label>
+    <button class="primary" type="submit">AJOUTER AU JOURNAL</button>
+  </form>
+  <section class="section panel"><div class="panel-title">ENTRÉES PRÉCÉDENTES</div><div id="journal-list"></div></section>
+</section>
+
+<section class="view" id="view-settings">
+  <div class="section-head"><h2>PARAMÈTRES DU SYSTÈME</h2></div>
+  <section class="panel">
+    <div class="panel-title">SAUVEGARDE & RESTAURATION</div>
+    <p class="muted" style="font-size:11px;line-height:1.5">Les données sont stockées dans Safari sur cet iPhone. Exporte régulièrement un fichier JSON vers iCloud Drive ou Google Drive. La sauvegarde automatique dans le cloud n'est pas activée.</p>
+    <div class="form-actions"><button class="primary" id="export-btn">EXPORTER MES DONNÉES</button><button class="secondary" id="import-btn">RESTAURER</button></div>
+    <input id="import-file" type="file" accept="application/json,.json" class="hidden">
+  </section>
+  <section class="section panel">
+    <div class="panel-title">RÈGLES DE PROGRESSION</div>
+    <div class="qmeta" style="line-height:1.8;white-space:normal">
+      • XP de quête : 5 / 10 / 20 / 35 / 50.<br>
+      • XP nette = XP gagnée − pénalités validées.<br>
+      • Les pénalités sont déclenchées une seule fois après l'échéance.<br>
+      • Une quête non obligatoire ne génère aucune pénalité.<br>
+      • Le niveau ne descend jamais sous le niveau 1.<br>
+      • Les XP gagnées et les pénalités restent visibles dans l'historique.
+    </div>
+  </section>
+  <section class="section panel">
+    <div class="panel-title">JOURS DE REPOS</div>
+    <p class="muted" style="font-size:11px;line-height:1.5">Les jours de repos ne cassent pas ta série et ne comptent pas comme des journées manquées.</p>
+    <div id="rest-days" style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px"></div>
+  </section>
+  <section class="section panel">
+    <div class="panel-title">ÉTAT DU STOCKAGE</div><div id="storage-status" class="qmeta">Vérification…</div>
+  </section>
+  <div class="foot">LE SYSTÈME · V0.3 · LOCAL-FIRST</div>
+</section>
+</main>
+
+<nav class="bottom-nav" aria-label="Navigation principale">
+  <button class="nav-btn active" data-tab="dashboard"><span class="glyph">⌂</span><span>STATUT</span></button>
+  <button class="nav-btn" data-tab="quests"><span class="glyph">▤</span><span>QUÊTES</span></button>
+  <button class="nav-btn" data-tab="stats"><span class="glyph">▥</span><span>ANALYSE</span></button>
+  <button class="nav-btn" data-tab="journal"><span class="glyph">▧</span><span>JOURNAL</span></button>
+  <button class="nav-btn" data-tab="settings"><span class="glyph">⚙</span><span>SYSTÈME</span></button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+const DB_NAME='le-systeme-db', STORE='state', DB_VERSION=1;
+const SKILLS=['Force','Intelligence','Créativité','Discipline','Concentration','Sagesse'];
+const $=id=>document.getElementById(id);
+let db, state, toastTimer;
+
+function localDate(d=new Date()){
+  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function shiftDate(date,days){
+  const [y,m,d]=date.split('-').map(Number),x=new Date(y,m-1,d);
+  x.setDate(x.getDate()+days);return localDate(x);
+}
+function prettyDate(date){
+  if(!date)return 'SANS ÉCHÉANCE';
+  const [y,m,d]=date.split('-').map(Number);
+  return new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short'}).format(new Date(y,m-1,d));
+}
+function uid(){return (crypto&&crypto.randomUUID)?crypto.randomUUID():`q-${Date.now()}-${Math.random().toString(16).slice(2)}`;}
+function defaultState(){
+  return {schema:3,xp:0,quests:[],skills:{Force:0,Intelligence:0,Créativité:0,Discipline:0,Concentration:0,Sagesse:0},
+    ledger:[],journal:[],settings:{restDays:[],penaltiesEnabled:true},createdAt:new Date().toISOString()};
+}
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open(DB_NAME,DB_VERSION);
+    req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE)};
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+}
+function loadState(){
+  return new Promise((resolve,reject)=>{
+    const req=db.transaction(STORE,'readonly').objectStore(STORE).get('main');
+    req.onsuccess=()=>{
+      const old=req.result;
+      if(!old){state=defaultState();resolve();return;}
+      state={...defaultState(),...old};
+      state.skills={...defaultState().skills,...(old.skills||{})};
+      state.quests=Array.isArray(old.quests)?old.quests:[];
+      state.ledger=Array.isArray(old.ledger)?old.ledger:[];
+      state.journal=Array.isArray(old.journal)?old.journal:[];
+      state.settings={...defaultState().settings,...(old.settings||{})};
+      // Migration from V0.2: preserve the existing XP and completed missions.
+      if(!state.ledger.length && Number(old.xp)>0){
+        state.ledger.push({id:uid(),date:localDate(),amount:Number(old.xp),type:'migration',label:'Solde transféré depuis la V0.2'});
+      }
+      state.quests=state.quests.map(q=>({
+        id:q.id||uid(),name:String(q.name||'Mission sans nom'),xp:Number(q.xp)||10,
+        skill:SKILLS.includes(q.skill)?q.skill:'Discipline',domain:q.domain||'Autre',
+        dueDate:q.dueDate||localDate(),mandatory:Boolean(q.mandatory),
+        penalty:Number(q.penalty)||0,done:Boolean(q.done),completedAt:q.completedAt||null,
+        penaltyApplied:Boolean(q.penaltyApplied),excused:Boolean(q.excused)
+      }));
+      state.xp=Number.isFinite(Number(old.xp))?Number(old.xp):0;
+      state.schema=3;resolve();
+    };
+    req.onerror=()=>reject(req.error);
+  });
+}
+function saveState(){
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(state,'main');
+    tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+  });
+}
+function notify(message){
+  const el=$('toast');el.textContent=message;el.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300);
+}
+function addLedger(amount,type,label,skill,date=localDate(),questId=null){
+  state.ledger.push({id:uid(),date,amount,type,label,skill:skill||null,questId,createdAt:new Date().toISOString()});
+  state.xp+=amount;
+  if(skill)state.skills[skill]=Math.max(0,(state.skills[skill]||0)+amount);
+}
+function levelFor(xp){
+  let level=1;
+  while(xp>=100*Math.pow(level,1.6)&&level<999)level++;
+  return level;
+}
+function threshold(level){return Math.round(100*Math.pow(Math.max(0,level),1.6));}
+function currentStreak(){
+  const rest=new Set(state.settings.restDays||[]);
+  const successful=new Set();
+  const byDay={};
+  state.quests.filter(q=>q.done&&q.completedAt).forEach(q=>{
+    const d=q.completedAt.slice(0,10);byDay[d]=(byDay[d]||0)+1;
+  });
+  Object.entries(byDay).forEach(([d,n])=>{if(n>=2)successful.add(d)});
+  let cursor=localDate(),todayDone=successful.has(cursor);
+  if(!todayDone)cursor=shiftDate(cursor,-1);
+  let count=0,guard=0;
+  while(guard++<500){
+    const weekday=new Date(Number(cursor.slice(0,4)),Number(cursor.slice(5,7))-1,Number(cursor.slice(8,10))).getDay();
+    if(rest.has(weekday)){cursor=shiftDate(cursor,-1);continue;}
+    if(successful.has(cursor)){count++;cursor=shiftDate(cursor,-1);continue;}
+    break;
+  }
+  return count;
+}
+function processOverdue(){
+  const today=localDate();let changed=false;
+  state.quests.forEach(q=>{
+    if(q.mandatory&&!q.done&&!q.excused&&!q.penaltyApplied&&q.dueDate<today&&q.penalty>0&&state.settings.penaltiesEnabled){
+      addLedger(-Math.abs(q.penalty),'penalty',`Échec d'échéance : ${q.name}`,null,q.dueDate,q.id);
+      q.penaltyApplied=true;changed=true;
+    }
+  });
+  return changed;
+}
+function questElement(q,compact=false){
+  const el=document.createElement('article');
+  const overdue=!q.done&&!q.excused&&q.dueDate<localDate();
+  el.className='quest'+(q.done?' done':'')+(overdue?' overdue':'');
+  const check=document.createElement('button');check.className='qcheck';check.textContent=q.done?'✓':'○';
+  check.setAttribute('aria-label',q.done?'Annuler la validation':'Valider la quête');
+  check.onclick=()=>toggleQuest(q.id);
+  const body=document.createElement('div'),name=document.createElement('div'),meta=document.createElement('div');
+  body.className='qbody';name.className='qname';name.textContent=q.name;
+  meta.className='qmeta';
+  meta.textContent=`${q.domain} · ${q.skill.toUpperCase()} · ${prettyDate(q.dueDate)}${q.mandatory?' · OBLIGATOIRE':''}${q.excused?' · EXCUSÉE':''}${overdue?' · EN RETARD':''}`;
+  body.append(name,meta);
+  const reward=document.createElement('div');reward.className='qreward'+(q.penaltyApplied?' penalty':'');
+  reward.textContent=q.done?`+${q.xp} XP`:q.penaltyApplied?`−${q.penalty} XP`:q.mandatory?`+${q.xp} / −${q.penalty}`:`+${q.xp} XP`;
+  el.append(document.createElement('span'),check,body,reward);
+  if(!q.done&&!q.excused){
+    const actions=document.createElement('div');actions.style.gridColumn='2 / -1';actions.style.display='flex';actions.style.gap='7px';actions.style.marginTop='3px';
+    const postpone=document.createElement('button');postpone.className='secondary';postpone.style.padding='6px 9px';postpone.style.fontSize='10px';postpone.textContent='REPORTER';
+    postpone.onclick=()=>postponeQuest(q.id);
+    actions.append(postpone);
+    if(!q.penaltyApplied){const excuse=document.createElement('button');excuse.className='secondary';excuse.style.padding='6px 9px';excuse.style.fontSize='10px';excuse.textContent='EXCUSER';excuse.onclick=()=>excuseQuest(q.id);actions.append(excuse);}
+    el.append(actions);
+  }
+  return el;
+}
+async function toggleQuest(id){
+  const q=state.quests.find(x=>x.id===id);if(!q)return;
+  if(!q.done){
+    q.done=true;q.completedAt=`${localDate()}T${new Date().toTimeString().slice(0,8)}`;
+    addLedger(q.xp,'reward',`Quête validée : ${q.name}`,q.skill,localDate(),q.id);
+    await saveState();renderAll();notify(`QUÊTE VALIDÉE · +${q.xp} XP`);
+  }else{
+    q.done=false;q.completedAt=null;
+    addLedger(-q.xp,'reversal',`Annulation : ${q.name}`,q.skill,localDate(),q.id);
+    await saveState();renderAll();notify(`VALIDATION ANNULÉE · −${q.xp} XP`);
+  }
+}
+async function postponeQuest(id){
+  const q=state.quests.find(x=>x.id===id);if(!q||q.done)return;
+  const next=prompt('Nouvelle échéance (AAAA-MM-JJ) :',shiftDate(localDate(),1));
+  if(!next)return;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(next)){notify('FORMAT DE DATE INVALIDE');return;}
+  if(next<localDate()){notify('CHOISIS UNE DATE FUTURE');return;}
+  q.dueDate=next;q.excused=false;await saveState();renderAll();notify('ÉCHÉANCE MODIFIÉE');
+}
+async function excuseQuest(id){
+  const q=state.quests.find(x=>x.id===id);if(!q||q.done)return;
+  if(!confirm('Excuser cette mission ? Aucune pénalité ne sera appliquée.'))return;
+  q.excused=true;q.penaltyApplied=false;await saveState();renderAll();notify('MISSION EXCUSÉE');
+}
+function makeQuest(name,xp,skill,domain,dueDate,mandatory,penalty){
+  return {id:uid(),name,xp,skill,domain,dueDate,mandatory,penalty:mandatory?penalty:0,done:false,completedAt:null,penaltyApplied:false,excused:false};
+}
+function dayQuests(date){return state.quests.filter(q=>q.dueDate===date&&!q.excused)}
+function renderSkills(target){
+  target.innerHTML='';
+  const max=Math.max(100,...Object.values(state.skills));
+  SKILLS.forEach(skill=>{
+    const row=document.createElement('div');row.className='skill-row';
+    const label=document.createElement('span');label.className='skill-name';label.textContent=skill.toUpperCase();
+    const track=document.createElement('div');track.className='track';const fill=document.createElement('span');
+    fill.style.width=Math.min(100,(state.skills[skill]||0)/max*100)+'%';track.append(fill);
+    const val=document.createElement('b');val.className='skill-val';val.textContent=state.skills[skill]||0;
+    row.append(label,track,val);target.append(row);
+  });
+}
+function makeBarChart(days,values,kind='xp'){
+  const w=320,h=132,left=8,right=8,top=12,bottom=25,plotH=h-top-bottom,plotW=w-left-right;
+  const max=Math.max(10,...values.map(v=>Math.abs(v)));
+  const bw=Math.min(22,plotW/days.length*.48),gap=plotW/days.length;
+  let svg=`<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Graphique sur les sept derniers jours">`;
+  [0,.5,1].forEach(t=>{const y=top+plotH*(1-t);svg+=`<line class="chart-grid" x1="${left}" y1="${y}" x2="${w-right}" y2="${y}"/>`;});
+  days.forEach((day,i)=>{
+    const v=values[i],height=Math.max(2,Math.abs(v)/max*(plotH-8)),x=left+i*gap+(gap-bw)/2;
+    const y=kind==='completion'?top+plotH-height: (v>=0?top+plotH-height:top+plotH*.5);
+    const cls=kind==='completion'?'bar-blue':(v<0?'bar-red':'bar-blue');
+    svg+=`<rect class="${cls}" x="${x}" y="${y}" width="${bw}" height="${height}" rx="2" opacity=".9"/>`;
+    if(days.length<=10 || i%5===0 || i===days.length-1){
+      svg+=`<text class="chart-label" x="${x+bw/2}" y="${h-7}" text-anchor="middle">${day.label}</text>`;
+    }
+    if(kind==='completion' && days.length<=10)svg+=`<text class="chart-value" x="${x+bw/2}" y="${Math.max(10,y-4)}" text-anchor="middle">${Math.round(v)}%</text>`;
+  });
+  svg+='</svg>';return svg;
+}
+function lastDays(n){
+  const today=localDate(),out=[];
+  for(let i=n-1;i>=0;i--){const d=shiftDate(today,-i);const [y,m,day]=d.split('-').map(Number);out.push({date:d,label:new Intl.DateTimeFormat('fr-FR',{weekday:'short'}).format(new Date(y,m-1,day)).replace('.','')});}
+  return out;
+}
+function renderCharts(){
+  const days=lastDays(7);
+  const pct=days.map(d=>{
+    const qs=dayQuests(d.date),planned=qs.reduce((s,q)=>s+q.xp,0),done=qs.filter(q=>q.done).reduce((s,q)=>s+q.xp,0);
+    return planned?Math.min(100,done/planned*100):0;
+  });
+  $('completion-chart').innerHTML=makeBarChart(days,pct,'completion');
+  const d30=lastDays(30),xp=d30.map(d=>state.ledger.filter(e=>e.date===d.date).reduce((s,e)=>s+e.amount,0));
+  $('xp-chart').innerHTML=makeBarChart(d30,xp,'xp');
+  const max=Math.max(1,...SKILLS.map(s=>state.skills[s]||0));
+  $('skill-chart').innerHTML='';
+  SKILLS.forEach(s=>{
+    const line=document.createElement('div');line.style.margin='9px 0';
+    const head=document.createElement('div');head.className='progress-line';head.innerHTML=`<span>${s.toUpperCase()}</span><strong>${state.skills[s]||0} XP</strong>`;
+    const tr=document.createElement('div');tr.className='track';const f=document.createElement('span');f.style.width=((state.skills[s]||0)/max*100)+'%';tr.append(f);line.append(head,tr);$('skill-chart').append(line);
+  });
+  $('mini-chart').innerHTML=makeBarChart(days,pct,'completion');
+}
+function renderDashboard(){
+  const level=levelFor(state.xp),previous=threshold(level-1),next=threshold(level),within=Math.max(0,state.xp-previous),span=Math.max(1,next-previous);
+  $('level').textContent='NIVEAU '+String(level).padStart(2,'0');
+  $('rank').textContent=level>=70?'RANG S':level>=50?'RANG A':level>=35?'RANG B':level>=20?'RANG C':level>=10?'RANG D':'RANG E';
+  $('player-title').textContent=`JOUEUR · ${$('rank').textContent}`;
+  $('xp-value').textContent=`${state.xp} XP`;
+  $('xp-fill').style.width=Math.min(100,within/span*100)+'%';
+  $('xp-to-next').textContent=`${within} / ${span} XP vers le niveau suivant`;
+  $('xp-negative').textContent=state.xp<0?`${Math.abs(state.xp)} XP de dette`:'';
+  $('metric-done').textContent=state.quests.filter(q=>q.done).length;
+  $('metric-xp').textContent=state.xp;$('metric-xp').classList.toggle('negative',state.xp<0);
+  $('metric-streak').textContent=currentStreak()+' j';
+  const today=localDate(),qs=dayQuests(today),planned=qs.reduce((s,q)=>s+q.xp,0),done=qs.filter(q=>q.done).reduce((s,q)=>s+q.xp,0),percent=planned?Math.round(done/planned*100):0;
+  $('today-pct').textContent=percent+'%';$('today-fill').style.width=Math.min(100,percent)+'%';
+  $('today-xp').textContent=`${done} / ${planned} XP planifiés`;$('today-count').textContent=`${qs.filter(q=>q.done).length} / ${qs.length} missions`;
+  const penalties=state.ledger.filter(e=>e.type==='penalty'&&e.date===today);
+  $('penalty-notice').classList.toggle('hidden',!penalties.length);
+  if(penalties.length){$('penalty-notice').textContent=`PÉNALITÉ APPLIQUÉE : ${penalties.reduce((s,e)=>s+e.amount,0)} XP. Consulte le journal des quêtes pour le détail.`;}
+  $('today-quests').innerHTML='';qs.slice(0,4).forEach(q=>$('today-quests').append(questElement(q,true)));
+  if(!qs.length){const empty=document.createElement('div');empty.className='panel muted';empty.style.fontSize='11px';empty.textContent='Aucune mission planifiée pour aujourd’hui.';$('today-quests').append(empty);}
+  renderSkills($('skill-preview'));
+}
+function renderQuests(){
+  const overdue=state.quests.filter(q=>!q.done&&!q.excused&&q.dueDate<localDate());
+  $('overdue-list').innerHTML='';overdue.forEach(q=>$('overdue-list').append(questElement(q)));
+  $('overdue-list').classList.toggle('hidden',!overdue.length);
+  const upcoming=state.quests.filter(q=>!q.done&&!q.excused&&q.dueDate>=localDate()).sort((a,b)=>a.dueDate.localeCompare(b.dueDate));
+  $('all-quests').innerHTML='';upcoming.forEach(q=>$('all-quests').append(questElement(q)));
+  if(!upcoming.length){const empty=document.createElement('div');empty.className='panel muted';empty.style.fontSize='11px';empty.textContent='Aucune mission en attente.';$('all-quests').append(empty);}
+  const history=state.quests.filter(q=>q.done||q.excused||q.penaltyApplied).sort((a,b)=>(b.completedAt||b.dueDate).localeCompare(a.completedAt||a.dueDate)).slice(0,12);
+  $('history-list').innerHTML='';history.forEach(q=>$('history-list').append(questElement(q)));
+  $('quest-total').textContent=state.quests.length+' MISSIONS';$('pending-count').textContent=upcoming.length+' EN ATTENTE';
+}
+function renderStats(){
+  const days=lastDays(7),qs=days.flatMap(d=>dayQuests(d.date)),planned=qs.reduce((s,q)=>s+q.xp,0),earned=qs.filter(q=>q.done).reduce((s,q)=>s+q.xp,0);
+  const pct=planned?Math.round(earned/planned*100):0;
+  $('stat-week-pct').textContent=pct+'%';
+  $('stat-week-xp').textContent=state.ledger.filter(e=>e.date>=shiftDate(localDate(),-6)).reduce((s,e)=>s+e.amount,0);
+  $('stat-total-done').textContent=state.quests.filter(q=>q.done).length;
+  $('stat-penalties').textContent=Math.abs(state.ledger.filter(e=>e.type==='penalty').reduce((s,e)=>s+e.amount,0));
+  renderCharts();
+}
+function renderJournal(){
+  $('journal-list').innerHTML='';
+  const entries=[...state.journal].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  if(!entries.length){$('journal-list').textContent='Aucune entrée pour le moment.';return;}
+  entries.forEach(entry=>{
+    const el=document.createElement('div');el.className='journal-entry';
+    const date=document.createElement('div');date.className='qmeta';date.textContent=prettyDate(entry.date);
+    const text=document.createElement('div');text.textContent=entry.text;el.append(date,text);$('journal-list').append(el);
+  });
+}
+function renderSettings(){
+  const bytes=new Blob([JSON.stringify(state)]).size;
+  $('storage-status').textContent=`Base locale active · ${(bytes/1024).toFixed(1)} Ko de données structurées · ${state.ledger.length} événements XP`;
+  const days=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],selected=new Set(state.settings.restDays||[]);
+  $('rest-days').innerHTML='';
+  days.forEach((label,index)=>{
+    const button=document.createElement('button');button.type='button';button.className=selected.has(index)?'primary':'secondary';
+    button.style.padding='9px 5px';button.textContent=label;
+    button.onclick=async()=>{const set=new Set(state.settings.restDays||[]);if(set.has(index))set.delete(index);else set.add(index);state.settings.restDays=[...set].sort((a,b)=>a-b);await saveState();renderAll();notify('JOURS DE REPOS MIS À JOUR');};
+    $('rest-days').append(button);
+  });
+}
+function renderAll(){renderDashboard();renderQuests();renderStats();renderJournal();renderSettings();}
+function switchTab(tab){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${tab}`));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.goto)));
+$('show-form').onclick=()=>{$('quest-form').classList.add('open');$('q-date').value=localDate();$('q-name').focus();};
+$('cancel-form').onclick=()=>$('quest-form').classList.remove('open');
+$('q-mandatory').onchange=()=>{$('q-penalty').disabled=!$('q-mandatory').checked;};
+$('q-penalty').disabled=true;
+$('quest-form').onsubmit=async e=>{
+  e.preventDefault();const name=$('q-name').value.trim(),date=$('q-date').value;
+  if(!name||!date){notify('NOM ET ÉCHÉANCE OBLIGATOIRES');return;}
+  if(date<localDate()){notify('CHOISIS AUJOURD’HUI OU UNE DATE FUTURE');return;}
+  const mandatory=$('q-mandatory').checked;
+  state.quests.push(makeQuest(name,Number($('q-xp').value),$('q-skill').value,$('q-domain').value,date,mandatory,Number($('q-penalty').value)));
+  await saveState();$('quest-form').reset();$('q-date').value=localDate();$('q-penalty').disabled=true;$('quest-form').classList.remove('open');
+  renderAll();notify('NOUVELLE QUÊTE ENREGISTRÉE');
+};
+$('journal-form').onsubmit=async e=>{
+  e.preventDefault();const text=$('journal-text').value.trim();if(!text)return;
+  state.journal.push({id:uid(),date:localDate(),createdAt:new Date().toISOString(),text});
+  await saveState();$('journal-text').value='';renderJournal();notify('ENTRÉE AJOUTÉE AU JOURNAL');
+};
+$('export-btn').onclick=()=>{
+  const data={application:'LE SYSTÈME',schema:3,exportedAt:new Date().toISOString(),state};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`le-systeme-sauvegarde-${localDate()}.json`;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);notify('SAUVEGARDE JSON PRÉPARÉE');
+};
+$('import-btn').onclick=()=>$('import-file').click();
+$('import-file').onchange=async e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text()),incoming=parsed.state||parsed;
+    if(!Array.isArray(incoming.quests)||!Number.isFinite(Number(incoming.xp)))throw new Error('format');
+    if(!confirm('Restaurer cette sauvegarde ? Les données actuelles seront remplacées.'))return;
+    state={...defaultState(),...incoming};state.skills={...defaultState().skills,...(incoming.skills||{})};
+    state.ledger=Array.isArray(incoming.ledger)?incoming.ledger:[];state.journal=Array.isArray(incoming.journal)?incoming.journal:[];
+    await saveState();renderAll();notify('SAUVEGARDE RESTAURÉE');
+  }catch(err){notify('FICHIER INVALIDE OU ILLISIBLE');}
+  finally{e.target.value='';}
+};
+async function init(){
+  try{
+    db=await openDB();await loadState();
+    if(processOverdue())await saveState();
+    $('q-date').value=localDate();renderAll();
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }catch(error){console.error(error);notify('ERREUR DE STOCKAGE · RECHARGE LA PAGE');}
+}
+init();
+})();
+</script>
+</body></html>
